@@ -1,67 +1,16 @@
 ﻿<!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Larry Lai — AI Systems</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:#080b10;color:#f2f5fa;font:16px Arial,"Microsoft YaHei",sans-serif;--a:#73f7dc;--b:1px solid #232c35}
-body{margin:auto;width:min(1160px,89%)}
-header,nav,footer,.row,figcaption{display:flex;align-items:center;justify-content:space-between;gap:24px}
-header{height:84px;border-bottom:var(--b)}a{color:inherit;text-decoration:none}a:hover,button:hover,small,b{color:var(--a)}
-strong{letter-spacing:-.6px;font-size:20px}strong b{letter-spacing:-4px;margin-right:14px}
-nav,footer{font-size:14px;color:#bbc4d1}
-main{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:72vh;padding:65px 0}
-small,button,figcaption,i{font:12px Consolas,monospace;letter-spacing:1.5px}
-h1{font-size:clamp(65px,8.4vw,116px);letter-spacing:-.075em;margin:25px 0 15px;line-height:1}
-h2{font-size:clamp(28px,3.6vw,50px);letter-spacing:-.05em;margin:8px 0;color:#95a2b6;font-weight:400}
-p{color:#a6b2c3;line-height:1.9;font-size:15px;max-width:410px;margin:24px 0 36px}
-.btn{display:inline-block;padding:15px 23px;background:var(--a);color:#051211;border-radius:6px;font-weight:bold;font-size:14px;margin-right:22px}.btn:hover{background:white;color:black}
-figure{margin:0;min-width:0;background:radial-gradient(ellipse,#10303e66,transparent 68%)}
-canvas{width:100%;display:block;aspect-ratio:1.36}
-figcaption{color:#93a5ba;margin:0 6%;border-top:var(--b);padding-top:14px}
-button{background:none;color:white;border:none;cursor:pointer;padding:8px}
-section,footer{border-top:var(--b);padding:38px 0}
-article{flex:1}h3{font-size:23px;letter-spacing:-.7px;margin:12px 0}article p{margin:0}i{color:var(--a)}
-.row{margin-top:32px;align-items:start;gap:5%}
-@media(max-width:760px){main,.row{display:block}main{padding:52px 0 30px}figure,article{margin-top:35px}nav{gap:14px}header{height:68px}footer,figcaption,button{font-size:11px}h1{font-size:18vw}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-<header id="top"><strong><b>///</b> Larry Lai</strong><nav><a href="#focus">研究方向</a><a href="https://github.com/larrygo4git">GitHub ↗</a></nav></header>
-<main>
-<div><small>●　PERSONAL SITE　 /　 01</small>
-<h1>Larry Lai<b>.</b></h1>
-<h2>AI Systems</h2>
-<p>从模型推理到分布式计算，我关注如何让 AI 系统在有限的算力下，更快、更稳定地响应每一次请求。</p>
-<a class="btn" href="https://github.com/larrygo4git?tab=repositories">查看代码仓库　↗</a><a href="#focus">探索方向　↓</a></div>
-<figure><canvas width="1200" height="880" aria-label="由青蓝色粒子构成的三维环形曲面"></canvas>
-<figcaption>FIG. 01　/　TORUS FIELD <button>Ⅱ 暂停</button></figcaption></figure>
-</main>
-<section id="focus"><small>01　/　FOCUS AREAS</small>
-<div class="row">
-<article><i>01</i><h3>LLM Inference</h3><p>大模型推理中，批处理和缓存策略如何影响首字延迟与吞吐量？</p></article>
-<article><i>02</i><h3>Distributed Systems</h3><p>模型跨越多张 GPU 时，如何安排计算和通信，让设备少一些等待？</p></article>
-<article><i>03</i><h3>Observability</h3><p>沿着一次请求的完整路径，定位排队、数据传输和计算中的耗时。</p></article>
-</div></section>
-<footer>© Larry Lai<a href="https://github.com/larrygo4git">@larrygo4git ↗</a><a href="#top">回顶部 ↑</a></footer>
-<script>
-const c=document.querySelector('canvas'),g=c.getContext('2d'),btn=document.querySelector('button')
-let run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0
-const {sin,cos,PI}=Math
-function draw(){
- g.clearRect(0,0,1200,880)
- for(let j=0;j<64;j++){
- g.fillStyle='hsl('+(182+32*sin(j*.098+t))+' 95% 72%)'
- for(let k=0;k<184;k++){
- const u=k*PI/92,v=j*PI/32+u*2+t,r=335+112*cos(v)+36*sin(3*u+t),
- x=r*cos(u),y=r*sin(u),z=126*sin(v)+87*sin(2*u+t),
- a=.67*y+.74*z,d=.74*y-.67*z
- g.globalAlpha=.52+d/1050
- g.fillRect(600+.91*x+.41*a,440-.41*x+.91*a,3.2+d/240,3.2+d/240)
- }}
- btn.textContent=run?'Ⅱ 暂停':'▷ 播放'
-}
-function frame(now){if(!run)return;if(now-last>33){t+=.012;draw();last=now}requestAnimationFrame(frame)}
-let id
-btn.onclick=()=>{run=!run;draw();if(run)requestAnimationFrame(frame)}
-draw();if(run)requestAnimationFrame(frame)
-</script></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070a0e" />
+    <meta name="description" content="Larry Lai · AI Systems — LLM inference, distributed computing and observability." />
+    <link rel="icon" href="./favicon.svg" />
+    <title>Larry Lai — AI Systems</title>
+    <script type="module" crossorigin src="/ai/assets/index-CKhkyyUY.js"></script>
+    <link rel="stylesheet" crossorigin href="/ai/assets/index-MPO6FLyH.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

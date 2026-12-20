@@ -1,0 +1,64 @@
+﻿.wrap { width: min(87%, 1160px); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.bar, .brand, nav, .actions, .actions a, h2, .project, figcaption, .eyebrow {
+  display: flex;
+  align-items: center;
+}
+.bar, .project { justify-content: space-between }
+.bar { height: 82px; font-size: 14px; color: #c5ccd7 }
+.brand { gap: 10px; font-size: 21px; font-weight: 700; letter-spacing: -.8px; color: white }
+.brand img { width: 33px }
+nav { gap: clamp(16px, 3vw, 42px) }
+nav button, figcaption button { border: 1px solid #34414d; border-radius: 6px; min-width: 42px; height: 34px; font-size: 13px }
+.hero { display: grid; grid-template-columns: 46% 54%; align-items: center; padding: clamp(36px, 5vw, 78px) 0 }
+.eyebrow, small, figcaption { font: 13px Consolas, monospace; color: var(--mint); letter-spacing: 2px }
+.eyebrow span { background: var(--mint); width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 13px #47ffd5; margin-right: 13px }
+h1 { font-size: clamp(64px, 8.65vw, 116px); line-height: 1; letter-spacing: -.076em; margin: 24px 0 }
+.intro p { max-width: 420px; font-size: 17px }
+.actions { gap: 14px; margin-top: 36px }
+.actions a { gap: 19px; justify-content: center; font-size: 14px; font-weight: 600; border: 1px solid #33404b; border-radius: 7px; height: 48px; padding: 0 22px }
+.actions span { font-size: 19px }
+.actions .primary { color: #041310; background: var(--mint); border-color: transparent }
+.primary:hover { background: #acffe9 }
+figure { position: relative; background: radial-gradient(ellipse, #0c687630, transparent 68%); min-width: 0 }
+figure::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(#597f9088 .9px, transparent 1px) center / 22px 22px;
+  mask-image: radial-gradient(ellipse, black, transparent 76%);
+}
+canvas { width: 100%; height: auto; display: block }
+figcaption { justify-content: center; gap: 16px; color: #93a4b7; font-size: 11px; letter-spacing: 1.5px }
+figcaption button { min-width: 34px; border-radius: 50%; color: #c8d6e3 }
+.block, footer { border-top: 1px solid var(--line) }
+.block { padding: 52px 0 64px }
+h2 { gap: 18px; font-size: 28px; letter-spacing: -.7px; margin-bottom: 32px }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px }
+article, .project { background: linear-gradient(135deg, #10171e, #0b0f15); padding: 30px; border: 1px solid var(--line); border-radius: 12px }
+svg { width: 28px; fill: none; stroke: var(--mint); stroke-width: 1.4; stroke-linejoin: round; margin-bottom: 28px }
+h3 { font-size: 21px; letter-spacing: -.5px; margin-bottom: 12px }
+.block p { font-size: 15px }
+.project span { color: var(--mint); font-size: 26px }
+.more { display: inline-block; margin-top: 24px; color: var(--mint); font-size: 14px }
+.more:hover { text-decoration: underline }
+@media (max-width: 920px) {
+  article { padding: 20px }
+  .actions a { padding: 0 14px }
+}
+@media (max-width: 760px) {
+  .bar { height: 68px; font-size: 13px }
+  .brand { font-size: 17px; gap: 6px }
+  .brand img { width: 24px }
+  .cards, .hero { grid-template-columns: 1fr }
+  .hero { padding: 64px 0 36px; gap: 20px }
+  h1 { font-size: min(18vw, 96px) }
+  .intro p { font-size: 16px }
+  figure { width: min(100%, 480px); margin: auto }
+  .block { padding: 36px 0 }
+  h2 { font-size: 24px }
+  svg { margin-bottom: 18px }
+}
+@media (max-width: 380px) {
+  .wrap { width: 92% }
+  nav, .actions, .actions a { gap: 10px }
+  .actions a { padding: 0 10px }
+}
